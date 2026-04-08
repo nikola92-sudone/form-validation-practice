@@ -14,10 +14,10 @@ function showError(input, message) {
 }
 
 function showSuccess(input) {
-    const error = input.nextElementSibling
-    error.textContent = ""
-    input.classList.add("valid");
-    input.classList.remove("invalid");
+  const error = input.nextElementSibling;
+  error.textContent = "";
+  input.classList.add("valid");
+  input.classList.remove("invalid");
 }
 
 function validateEmail() {
@@ -42,15 +42,107 @@ function validateEmail() {
   return true;
 }
 
+function validateCountry() {
+  const value = country.value.trim().toLowerCase();
+
+  const validCountries = [
+    "australia",
+    "united states",
+    "canada",
+    "united kingdom",
+    "new zealand",
+    "india"
+  ];
+
+  if (value === "") {
+    showError(country, "Country is required");
+    return false;
+  }
+
+  if (!validCountries.includes(value)) {
+    showError(country, "Please enter a valid country");
+    return false;
+  }
+
+  showSuccess(country);
+  return true;
+}
+
+function validatePostalCode() {
+  const value = postalCode.value.trim();
+
+  if (value === "") {
+    showError(postalCode, "Postal code is required");
+    return false;
+  }
+
+  showSuccess(postalCode);
+  return true;
+}
+
+// THIS WAS MISSING!
+function validatePassword() {
+  const value = password.value.trim();
+
+  if (value === "") {
+    showError(password, "Password is required");
+    return false;
+  }
+  
+  if (value.length < 8) {
+    showError(password, "Password must be at least 8 characters");
+    return false;
+  }
+
+  showSuccess(password);
+  return true;
+}
+
+function validateConfirmPassword() {
+  const value = confirmPassword.value.trim();
+  const originalPassword = password.value.trim();
+
+  if (value === "") {
+    showError(confirmPassword, "Please confirm your password");
+    return false;
+  }
+  if (value !== originalPassword) {
+    showError(confirmPassword, "Passwords do not match");
+    return false;
+  }
+
+  showSuccess(confirmPassword);
+  return true;
+}
+
+// Event Listeners (Added 'blur' back in so it checks when they click away too!)
 email.addEventListener("input", validateEmail);
 email.addEventListener("blur", validateEmail);
 
+country.addEventListener("input", validateCountry);
+country.addEventListener("blur", validateCountry);
+
+postalCode.addEventListener("input", validatePostalCode);
+postalCode.addEventListener("blur", validatePostalCode);
+
+password.addEventListener("input", validatePassword); 
+password.addEventListener("blur", validatePassword); 
+
+confirmPassword.addEventListener("input", validateConfirmPassword);
+confirmPassword.addEventListener("blur", validateConfirmPassword);
+
+
+// Submit Check
 form.addEventListener("submit", (e) => {
   e.preventDefault();
 
   const isEmailValid = validateEmail();
+  const isCountryValid = validateCountry();
+  const isPostalValid = validatePostalCode();
+  const isPassValid = validatePassword();
+  const isConfirmValid = validateConfirmPassword();
 
-  if (isEmailValid) {
+  if (isEmailValid && isCountryValid && isPostalValid && isPassValid && isConfirmValid) {
     alert("High five! 🖐️");
   }
 });

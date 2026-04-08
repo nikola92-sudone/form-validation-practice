@@ -69,14 +69,7 @@ input.invalid {
   background-color: #fff5f5;
 }
 
-/* Optional: built-in pseudo classes */
-input:invalid {
-  border-color: #e0a0a0;
-}
 
-input:valid {
-  border-color: #a0d6a0;
-}
 
 /* Error message */
 .error-message {
